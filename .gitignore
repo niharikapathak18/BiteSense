@@ -1,0 +1,7 @@
+# secrets: never commit an API key
+.env
+
+# saved model answers, photos and Python leftovers
+.cache/
+__pycache__/
+.venv/

@@ -12,7 +12,9 @@ Niharika's layer: turns "which dish, how many grams" into calories and macros wi
 | `cooked_weights.csv` | Weight of the finished dish made from that recipe |
 | `nutrients_per_100g.csv` | The result: kcal and macros per 100 g cooked. Built by `table.py`, don't edit |
 | `table.py` | Builds that table, and `nutrients_for("dal_tadka", 180)` for the hybrid pipeline |
-| `indb_comparison.csv` | Our kcal next to the Indian Nutrient Databank's, for 27 dishes |
+| `indb_comparison.csv` | Our kcal next to the Indian Nutrient Databank's, for 43 dishes |
+| `vlm.py` | Direct VLM pipeline: photo in, dishes, grams and nutrients out |
+| `hybrid.py` | Hybrid pipeline: the VLM names dishes and grams, our table gives the nutrients |
 | `dishes.py` | Loads the tables and turns any spelling ("Roti") into a dish_id ("chapati") |
 
 ```
@@ -21,6 +23,30 @@ python -m unittest discover -s nutrition/tests -t .
 python -m nutrition.dishes --check classes.txt
 python -m nutrition.table      # rebuild after editing a recipe
 ```
+
+## Direct VLM pipeline
+
+1. Copy `.env.example` to `.env` and paste your API key there. Git ignores `.env`. The repo is public,
+   so never put the key anywhere else.
+2. Try one photo: `python -m nutrition.vlm plate.jpg`
+3. Run many: `python -m nutrition.vlm --batch photos.csv --out vlm.jsonl`, then score `vlm.jsonl` with
+   `eval/evaluate.py`. `photos.csv` has the columns `image_id,plate_id,path`.
+
+- The model is a setting, so models can be compared on the same photos without changing code.
+  Choose it on training plates, never on test plates.
+- The model picks from our dish list, so its names can be scored. A dish it names outside the list is
+  kept and counts as wrong.
+- Answers are saved in `.cache/vlm`. Rerunning is free, and a stopped batch continues. Editing a prompt
+  or changing the model asks again.
+- Photos are shrunk to 1024 px and stripped of location data before they are sent. On Google's free
+  tier, what you send may be used to improve its products, so send food only, no people.
+
+## Hybrid pipeline
+
+`python -m nutrition.hybrid plate.jpg`, with the same options as `nutrition.vlm`. It asks the same first
+question and reuses the saved answer, so both pipelines see the same dishes and grams. Their dish and
+mass scores will therefore be equal; only the nutrient columns can differ. A dish missing from our table
+gets the model's own estimate, and its `source` says so.
 
 ## The datasets
 
@@ -44,7 +70,8 @@ Things seen in the published gram file (`weight_estimation/all_food_data.json`),
 
 ## Status of the data
 
-- 72 dishes cover all 91 labels. Another 33 common dishes are not in either dataset: do them last.
+- 72 dishes cover all 91 labels. Another 33 common dishes are not in either dataset, but have recipes too,
+  for our own plates and the app.
 - Rows with `CHECK` in the notes need a look at the photos. Three of them (`needs_label_check`)
   have no nutrition match, because the label does not say what the food is.
 - `match_type`: `ifct_single` is one IFCT food, `ifct_recipe` is built from IFCT ingredients,
@@ -56,8 +83,10 @@ Things seen in the published gram file (`weight_estimation/all_food_data.json`),
 - `status`: `direct` is a database value, `estimated_recipe` is computed, `check_label` also depends on
   a guess about what the label means.
 - Checked against USDA cooked entries: rice 127 vs 129 kcal; dal 109 vs 145 kcal (USDA FDC 2707427).
-- Compared with 27 similar recipes in the Indian Nutrient Databank (`indb_comparison.csv`): the databank
-  value is inside our low-high range for 13, and the typical gap is about 25%. Its recipes differ from
+- USDA cooked entries for the other 33: paratha 314 vs 326, idli 130 vs 128, plain dosa 198 vs 210,
+  masala dosa 174 vs 184, palak paneer 125 vs 101 kcal.
+- Compared with 43 similar recipes in the Indian Nutrient Databank (`indb_comparison.csv`): the databank
+  value is inside our low-high range for 23, and the typical gap is about 24%. Its recipes differ from
   ours, so this is a plausibility check. Its deep-fried and kofta entries count all the frying oil
   (pakora 675 kcal), so they were left out. After the comparison, the cooked weights of sambar,
   payasam and semiya were changed; nothing else was tuned to match.

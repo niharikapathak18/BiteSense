@@ -76,7 +76,7 @@ poha,Poha,kanda poha;aval upma,rice,ifct_recipe,,A011;G017;H012;G010;H013;G033;T
 paratha,Plain paratha,paratha;parantha,bread,ifct_recipe,,A019;T012,173468,USDA cooked entry 2707715 for cross-check
 aloo_paratha,Aloo paratha,aloo parantha,bread,ifct_recipe,,A019;F006;G008;T012,173468,
 puri,Puri,poori,bread,ifct_recipe,,A019;T012,173468,Deep fried; oil uptake must be assumed
-naan,Naan,,bread,usda_dish,,A018,2707613,USDA cooked entry; maida code kept for a recipe check
+naan,Naan,,bread,usda_dish,,,2707613,USDA cooked entry
 bhatura,Bhatura,bhature,bread,ifct_recipe,,A018;T012,171284;173468,Deep fried; oil uptake must be assumed
 idli,Idli,idly,south_indian,ifct_recipe,,A014;B003,173468,USDA cooked entry 2708346 for cross-check
 plain_dosa,Plain dosa,dosa;dosai,south_indian,ifct_recipe,,A014;B003;T012,173468,USDA cooked entry 2708347 for cross-check
@@ -85,22 +85,22 @@ uttapam,Uttapam,uthappam,south_indian,ifct_recipe,,A014;B003;G017;D075;T012,1734
 medu_vada,Medu vada,vada;vadai;ulundu vadai,south_indian,ifct_recipe,,B003;G031;G010;T012,173468,Deep fried; oil uptake must be assumed
 upma,Upma,rava upma;uppuma,south_indian,ifct_recipe,,A022;G017;G010;H013;T012,173468,
 pongal,Ven pongal,pongal,south_indian,ifct_recipe,,A015;B010;G031;H005;T013,173468,
-dal_makhani,Dal makhani,black dal,dal,ifct_recipe,,B004;B020;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Cream not yet matched
+dal_makhani,Dal makhani,black dal,dal,ifct_recipe,,B004;B020;G017;D075;G014;G011;T012;G033;G025;G022,173410;170859;173468,
 moong_dal,Moong dal,mung dal,dal,ifct_recipe,,B010;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 palak_paneer,Palak paneer,,paneer,ifct_recipe,,C033;L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,USDA cooked entry 2709631 for cross-check
-paneer_butter_masala,Paneer butter masala,paneer makhani,paneer,ifct_recipe,,L003;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Cream not yet matched
+paneer_butter_masala,Paneer butter masala,paneer makhani,paneer,ifct_recipe,,L003;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;170859;173468,
 matar_paneer,Matar paneer,mutter paneer,paneer,ifct_recipe,,D061;L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 aloo_gobi,Aloo gobi,aloo gobhi,vegetable,ifct_recipe,,F006;D036;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 bhindi_masala,Bhindi masala,bhindi fry;okra fry,vegetable,ifct_recipe,,D056;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 baingan_bharta,Baingan bharta,brinjal bharta,vegetable,ifct_recipe,,D031;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 cabbage_poriyal,Cabbage poriyal,cabbage sabzi;cabbage thoran,vegetable,ifct_recipe,,C015;H007;G010;H013;T012,173468,
-pav_bhaji,Pav bhaji,,snack,ifct_recipe,,F006;D061;D036;D033;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Pav (bread roll) not yet matched
+pav_bhaji,Pav bhaji,,snack,ifct_recipe,,F006;D061;D036;D033;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Bhaji only: weigh and log the pav as its own item
 chicken_curry,Chicken curry,,non_veg,ifct_recipe,,N002;G017;D075;G014;G011;T012;G033;G025;G022,173468,
-butter_chicken,Butter chicken,murgh makhani,non_veg,ifct_recipe,,N002;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;171284;173468,Cream not yet matched
+butter_chicken,Butter chicken,murgh makhani,non_veg,ifct_recipe,,N002;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;170859;171284;173468,
 egg_curry,Egg curry,anda curry,non_veg,ifct_recipe,,M004;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 fish_curry,Fish curry,,non_veg,ifct_recipe,,S006;E064;G017;D075;G014;G011;T012;G033;G025;G022,173468,Assumes rohu; change the code if another fish was served
 mutton_curry,Mutton curry,mutton rogan josh;goat curry,non_veg,ifct_recipe,,O001;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 coconut_chutney,Coconut chutney,,side,ifct_recipe,,H007;B001;G008;G010;H013;T012,173468,
 samosa,Samosa,,snack,ifct_recipe,,A018;F006;D061;G025;T012,173468,Deep fried; oil uptake must be assumed
 gulab_jamun,Gulab jamun,,sweet,ifct_recipe,,L004;A018;T013,169655,Sugar syrup uptake must be assumed
-rice_kheer,Rice kheer,kheer,sweet,ifct_recipe,,A015;L002;H005;E058,169655,
+rice_kheer,Rice kheer,kheer,sweet,ifct_recipe,,L002;A015;H005;E058,169655,
