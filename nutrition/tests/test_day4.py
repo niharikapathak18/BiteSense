@@ -5,6 +5,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -22,11 +23,14 @@ class StandInModel(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.server.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-        text = self.server.replies.pop(0)
+        text, status = self.server.replies.pop(0), 200
+        if isinstance(text, tuple):  # (HTTP status, error text)
+            status, text = text
         body = json.dumps({"id": "x", "object": "chat.completion", "created": 0, "model": "stand-in",
                            "choices": [{"index": 0, "finish_reason": "stop",
                                         "message": {"role": "assistant", "content": text}}]}).encode()
-        self.send_response(200)
+        body = body if status == 200 else text.encode()
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -51,7 +55,7 @@ class VLMTest(unittest.TestCase):
         self.vlm = VLM("stand-in", f"http://127.0.0.1:{self.server.server_port}/v1", "test", self.dir / "cache")
 
     def reply(self, *answers):
-        self.server.replies += [a if isinstance(a, str) else json.dumps(a) for a in answers]
+        self.server.replies += [a if isinstance(a, (str, tuple)) else json.dumps(a) for a in answers]
 
     def test_full_run(self):
         self.reply("Here you go:\n```json\n" + json.dumps(DISHES) + "\n```", NUTRIENTS)
@@ -77,6 +81,20 @@ class VLMTest(unittest.TestCase):
         Image.new("RGB", (100, 100), "white").save(other)
         with self.assertRaises(VLMError):
             analyze(other, self.vlm)
+
+    @mock.patch("nutrition.vlm.time.sleep")
+    def test_busy_service_is_tried_again(self, sleep):
+        self.reply((503, "busy"), (429, "Please retry in 12.5s."), DISHES, NUTRIENTS)
+        self.assertEqual(analyze(self.photo, self.vlm).totals.kcal, 490)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [20, 13.5])
+
+    @mock.patch("nutrition.vlm.time.sleep")
+    def test_batch_stops_at_a_daily_limit(self, sleep):
+        (self.dir / "photos.csv").write_text("image_id,plate_id,path\n1,a,plate.jpg\n2,b,plate.jpg\n")
+        self.reply((429, "Please retry in 19h37m33.2s."))
+        self.assertEqual(run_batch(self.dir / "photos.csv", self.dir / "out.jsonl", self.vlm), ["1", "2"])
+        self.assertEqual(len(self.server.requests), 1)  # no quota wasted on retries or the second photo
+        sleep.assert_not_called()
 
     def test_no_food(self):
         self.reply({"dishes": []})

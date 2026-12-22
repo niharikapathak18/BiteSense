@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
-from openai import OpenAI, OpenAIError
+from openai import APIConnectionError, InternalServerError, OpenAI, OpenAIError, RateLimitError
 from PIL import Image, ImageOps
 from pydantic import BaseModel, Field
 
@@ -36,6 +36,8 @@ from nutrition.schema import Item, MealResult, Nutrients, sum_nutrients
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "vlm"
+TRIES = 3  # per question, when the service is busy. Every try counts towards a daily limit
+WAIT_S = 20
 MAX_SIDE = 1024  # pixels; larger photos are shrunk to save tokens
 
 DISHES_PROMPT = """This photo shows an Indian meal. List every separate dish you can see and estimate \
@@ -83,6 +85,10 @@ class VLMError(RuntimeError):
     """The model could not be reached or kept giving unusable answers."""
 
 
+class QuotaError(VLMError):
+    """The service says a usage limit is reached, so asking for more photos is pointless."""
+
+
 class VLM:
     """One vision model behind an OpenAI-style chat API, with every answer saved to disk."""
 
@@ -100,12 +106,24 @@ class VLM:
         if not self.api_key:
             raise VLMError("VLM_API_KEY is empty in .env")
         self._client = self._client or OpenAI(base_url=self.base_url, api_key=self.api_key,
-                                              max_retries=5, timeout=120)
-        start = time.perf_counter()
-        try:
-            reply = self._client.chat.completions.create(model=self.model, messages=messages)
-        except OpenAIError as e:
-            raise VLMError(f"{self.model}: {type(e).__name__}: {e}") from e
+                                              max_retries=0, timeout=120)
+        for attempt in range(1, TRIES + 1):
+            start = time.perf_counter()  # restarted each time, so latency does not include failed tries
+            try:
+                reply = self._client.chat.completions.create(model=self.model, messages=messages)
+                break
+            except RateLimitError as e:
+                wait = _retry_after(e)
+                if wait > 90 or attempt == TRIES:
+                    raise QuotaError(f"{self.model}: usage limit reached, resets in about {wait / 3600:.1f} hours. "
+                                     "Run again then, or set another VLM_MODEL in .env") from e
+                time.sleep(wait + 1)  # a per-minute limit
+            except (InternalServerError, APIConnectionError) as e:  # busy, or no answer in time
+                if attempt == TRIES:
+                    raise VLMError(f"{self.model}: {type(e).__name__}: {e}") from e
+                time.sleep(WAIT_S * attempt)
+            except OpenAIError as e:
+                raise VLMError(f"{self.model}: {type(e).__name__}: {e}") from e
         text = reply.choices[0].message.content if reply.choices else None
         return text or "", round((time.perf_counter() - start) * 1000)
 
@@ -141,6 +159,15 @@ class VLM:
                                          "answer": answer.model_dump()}), encoding="utf-8")
         temporary.replace(saved)
         return answer, latency
+
+
+def _retry_after(error: RateLimitError) -> float:
+    """Seconds the service asks us to wait. Gemini says it in the text: "retry in 19h37m33.2s"."""
+    match = re.search(r"retry in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)s", error.response.text)
+    if not match:
+        return WAIT_S
+    h, m, s = match.groups(default="0")
+    return int(h) * 3600 + int(m) * 60 + float(s)
 
 
 def _json_part(text: str) -> str:
@@ -216,6 +243,10 @@ def run_batch(photos_csv, out, vlm: VLM | None = None, analyze=analyze) -> list[
         for n, row in enumerate(rows, 1):
             try:  # paths are relative to the CSV file
                 result = analyze(photos_csv.parent / row["path"], vlm)
+            except QuotaError as e:
+                failed += [r["image_id"] for r in rows[n - 1:]]
+                print(f"{n}/{len(rows)} {row['image_id']} STOPPED: {e}")
+                break
             except (VLMError, OSError) as e:
                 failed.append(row["image_id"])
                 print(f"{n}/{len(rows)} {row['image_id']} FAILED: {e}")

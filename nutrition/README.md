@@ -36,6 +36,10 @@ python -m nutrition.table      # rebuild after editing a recipe
   Choose it on training plates, never on test plates.
 - The model picks from our dish list, so its names can be scored. A dish it names outside the list is
   kept and counts as wrong.
+- Each photo needs two requests, and the hybrid pipeline reuses the first one. On 22 Dec a free Gemini key
+  allowed 20 requests a day for `gemini-3.8-flash`, so about 10 photos. A batch stops when the daily limit
+  is reached. Limits are counted per model: https://aistudio.google.com/rate-limit
+- Use one model for all photos in a comparison.
 - Answers are saved in `.cache/vlm`. Rerunning is free, and a stopped batch continues. Editing a prompt
   or changing the model asks again.
 - Photos are shrunk to 1024 px and stripped of location data before they are sent. On Google's free
