@@ -1,0 +1,106 @@
+dish_id,display_name,aliases,category,match_type,datasets,ifct_codes,usda_fdc_ids,notes
+steamed_rice,Steamed rice,rice;plain rice;white rice;boiled rice;cooked rice,rice,ifct_single,ITD;WED,A015,,Raw rice entry; needs cooked yield
+jeera_rice,Jeera rice,cumin rice,rice,ifct_recipe,ITD,A015;G025;T013,173468,
+lemon_rice,Lemon rice,chitranna,rice,ifct_recipe,ITD,A015;E033;H012;G010;H013;G033;T012,173468,
+veg_pulao,Veg pulao,pulao;vegetable pulao;veg pulav,rice,ifct_recipe,WED,A015;F002;D061;D049;G017;T012,173468,
+veg_biryani,Veg biryani,vegetable biryani,rice,ifct_recipe,ITD;WED,A015;F002;D061;D049;F006;T013;G017;D075;G014;G011;T012;G033;G025;G022,171284;173468,
+chicken_biryani,Chicken biryani,,rice,ifct_recipe,WED,A015;N002;T013;G017;D075;G014;G011;T012;G033;G025;G022,171284;173468,
+khichdi,Khichdi,khichri;dal khichdi,rice,ifct_recipe,ITD,A015;B010;T013;G033;G025,173468,
+chapati,Chapati,roti;phulka;chapathi,bread,ifct_recipe,WED,A019,173468,Dry-roasted; add T013 if ghee is brushed on
+sambar,Sambar,sambhar,dal,ifct_recipe,ITD;WED,B021;D046;D075;G018;E064;G010;T012;G033;G025;G022,173468,
+rasam,Rasam,tomato rasam,dal,ifct_recipe,ITD;WED,B021;D075;E064;G031;G010;T012,173468,
+dal_tadka,Dal tadka,dal;dal fry;toor dal;yellow dal,dal,ifct_recipe,ITD,B021;T013;G017;D075;G014;G011;T012;G033;G025;G022,173468,USDA cooked entry 2707427 (Dal) for cross-check
+chana_masala,Chana masala,chole;chhole;chole masala;chickpea curry,legume,ifct_recipe,ITD,B002;G017;D075;G014;G011;T012;G033;G025;G022,173468,IFCT B002 is whole Bengal gram; kabuli chana is not listed separately
+rajma,Rajma,rajma masala;kidney bean curry,legume,ifct_recipe,ITD;WED,B020;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+aloo_curry,Aloo curry,aloo sabzi;potato curry,vegetable,ifct_recipe,ITD;WED,F006;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+mixed_veg_curry,Mixed vegetable curry,mixed veg;veg curry;veg kurma,vegetable,ifct_recipe,ITD,F002;F006;D061;D049;D036;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+curd,Curd,dahi;plain curd;yogurt;yoghurt,side,usda_only,ITD;WED,,171284,IFCT 2017 has no curd entry
+raita,Raita,cucumber raita;cucumber raitha,side,usda_recipe,ITD;WED,D043;G025,171284;173468,Assumes cucumber raita; boondi has more oil
+papad,Papad,papadum;appalam,side,usda_only,ITD;WED,,168106,Roasted; frying adds oil
+roti_with_ghee,Roti with ghee,live roti with ghee,bread,ifct_recipe,ITD,A019;T013,173468,
+aloo_fry,Aloo fry,,vegetable,ifct_recipe,ITD;WED,F006;T012;G033;G022,173468,
+aloo_dry_fry,Aloo dry fry,,vegetable,ifct_recipe,ITD,F006;T012;G033;G022,173468,CHECK: how does it differ from aloo_fry?
+aloo_capsicum,Aloo capsicum,,vegetable,ifct_recipe,WED,F006;D033;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+avakaya_pappu_rice,Avakaya muddha pappu rice,,rice,ifct_recipe,ITD,A015;B021;D057;T004;T013,173468,"Rice with plain toor dal, mango pickle and ghee"
+tomato_rice,Tomato rice,,rice,ifct_recipe,ITD,A015;D075;G017;G010;H013;T012,173468,
+bisi_bele_bath,Bisi bele bath,,rice,ifct_recipe,WED,A015;B021;F002;D049;D061;E064;T013,173468,WED records 178 g on every plate
+chakkara_pongal,Chakkara pongal,chakar pongal;sweet pongal,sweet,ifct_recipe,ITD,A015;B010;I001;H005;T013,,
+payasam,Payasam,,sweet,ifct_recipe,WED,L002;A023;H005;E058;T013,169655,"CHECK: rice, vermicelli or dal payasam?"
+semiya,Semiya,,sweet,ifct_recipe,ITD,A023;L002;T013,169655,CHECK: sweet semiya or savoury upma?
+rasgulla,Rasgulla,,sweet,ifct_recipe,ITD,L003,169655,Sugar syrup uptake must be assumed
+sweet_unspecified,Sweet (unspecified),,sweet,needs_label_check,ITD,,,CHECK: label does not say which sweet
+baby_corn_capsicum,Baby corn and capsicum,,vegetable,ifct_recipe,ITD,D042;D033;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+non_spicy_baby_corn_capsicum,Non-spicy baby corn and capsicum,,vegetable,ifct_recipe,ITD,D042;D033;G017;T012,173468,
+cabbage_fry,Cabbage fry,cabbage dry,vegetable,ifct_recipe,ITD;WED,C015;G010;H013;G033;T012,173468,
+cabbage_pakodi,Cabbage pakodi,cabbage pakora,snack,ifct_recipe,ITD,C015;B001;G017;G008;T012,173468,Deep fried; oil uptake must be assumed
+capsicum_paneer,Capsicum paneer curry,kadai paneer,paneer,ifct_recipe,ITD,D033;L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+paneer_curry,Paneer curry,,paneer,ifct_recipe,ITD,L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+cluster_beans_curry,Cluster beans curry,,vegetable,ifct_recipe,ITD,D039;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+beans_curry,Beans curry,,vegetable,ifct_recipe,WED,D049;H007;G010;H013;T012,173468,CHECK: assumes French beans with coconut
+moong_beans_curry,Moong beans curry,,legume,ifct_recipe,ITD,B011;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+channa_brinjal,Chana brinjal,,legume,ifct_recipe,WED,B002;D031;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+gobi_masala,Gobi masala,,vegetable,ifct_recipe,ITD,D036;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+gutti_vankaya,Gutti vankaya,stuffed brinjal curry,vegetable,ifct_recipe,ITD,D031;H012;H011;H007;E064;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+vankaya_ulli_karam,Vankaya ulli karam,vankaya ali karam,vegetable,ifct_recipe,ITD,D031;G017;G022;G011;T012,173468,CHECK: read as brinjal with onion-chilli paste
+bottle_gourd_curry,Bottle gourd curry,lauki curry,vegetable,ifct_recipe,ITD;WED,D007;G017;H013;G010;T012,173468,
+non_spicy_curry,Non-spicy curry (unspecified),,vegetable,needs_label_check,WED,,,CHECK: which vegetable? On 63 weighed plates
+kofta_curry,Kofta curry,,vegetable,ifct_recipe,WED,D007;B001;G017;D075;G014;G011;T012;G033;G025;G022,173468,CHECK: assumes bottle gourd kofta; frying oil assumed
+ivy_gourd_fry,Ivy gourd fry,dondakaya fry;tindora fry,vegetable,ifct_recipe,ITD;WED,D055;G033;G022;T012,173468,IFCT lists ivy gourd as Kovai
+bitter_gourd_fry,Bitter gourd fry,kakarakaya fry;karela fry,vegetable,ifct_recipe,WED,D004;G033;G022;T012,173468,
+corn_fry,Corn fry,,snack,ifct_recipe,ITD,A008;T012,173468,
+beetroot_coconut,Beetroot coconut curry,beetroot kobari,vegetable,ifct_recipe,WED,F001;H007;G010;H013;T012,173468,
+beetroot_poriyal,Beetroot poriyal,,vegetable,ifct_recipe,WED,F001;B003;H007;G010;H013;T012,173468,
+mirchi_ka_salan,Mirchi ka salan,,vegetable,ifct_recipe,WED,G008;H012;H011;H007;E064;G017;T012,173468,
+gravy_unspecified,Gravy (unspecified),,vegetable,needs_label_check,ITD,,,CHECK: label does not say which gravy
+leaf_dal,Leaf dal,palak dal,dal,ifct_recipe,WED,B021;C033;G017;D075;G014;G011;T012;G033;G025;G022,173468,CHECK: assumes spinach
+masoor_dal,Masoor dal,,dal,ifct_recipe,WED,B013;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+muddha_pappu,Muddha pappu,,dal,ifct_recipe,WED,B021;T013,173468,Plain mashed toor dal
+non_spicy_dal,Non-spicy dal,,dal,ifct_recipe,WED,B021;G033;T013,173468,CHECK: assumes toor dal. On 141 weighed plates
+tomato_pappu,Tomato pappu,tomato dal,dal,ifct_recipe,WED,B021;D075;G008;G010;H013;T012,173468,
+pepper_rasam,Pepper rasam,,dal,ifct_recipe,ITD,B021;D075;E064;G031;G010;T012,173468,
+pachi_pulusu,Pachi pulusu,raw rasam,dal,ifct_recipe,WED,E064;G017;G008;G010;H013;T012,173468,"Uncooked tamarind rasam, no dal"
+chutney,Chutney,fresh chutney,side,ifct_recipe,ITD;WED,H007;B001;G008;G009;E064;T012,173468,CHECK: assumes coconut-based. On 193 weighed plates
+mango_pickle,Mango pickle,avakaya;aam ka achar,side,ifct_recipe,ITD;WED,D057;T004;H013;G022,173468,
+salad,Green salad,salad,side,ifct_recipe,ITD;WED,D043;D075;G017;F002,,"Eaten raw, no cooked yield"
+boondi,Boondi,,side,ifct_recipe,WED,B001;T012,173468,CHECK: savoury boondi assumed (median 14 g). Deep fried
+papad_chaat,Papad chaat,papad chat;masala papad,side,usda_recipe,ITD,G017;D075;G009,168106,
+fried_papad_rings,Fried papad rings,,side,usda_recipe,ITD,T012,168106,"CHECK: fryums are often wheat or tapioca, not lentil"
+banana,Banana,,fruit,ifct_single,ITD;WED,E012,,Edible part only; check whether WED weighed the peel
+watermelon,Watermelon,,fruit,ifct_single,ITD;WED,E065,,Edible part only; check whether WED weighed the rind
+papaya,Papaya,,fruit,ifct_single,WED,E049,,
+muskmelon,Muskmelon,,fruit,ifct_single,ITD;WED,E045,,
+pineapple,Pineapple,,fruit,ifct_single,ITD,E053,,
+mixed_fruit,Mixed fruit,mix fruit;fruit salad,fruit,ifct_recipe,ITD,E065;E049;E012;E053,,"CHECK: assumes watermelon, papaya, banana, pineapple"
+curd_rice,Curd rice,thayir sadam;dahi rice,rice,ifct_recipe,,A015;L002;G010;H013;T012,171284;173468,IFCT 2017 has no curd entry
+poha,Poha,kanda poha;aval upma,rice,ifct_recipe,,A011;G017;H012;G010;H013;G033;T012,173468,
+paratha,Plain paratha,paratha;parantha,bread,ifct_recipe,,A019;T012,173468,USDA cooked entry 2707715 for cross-check
+aloo_paratha,Aloo paratha,aloo parantha,bread,ifct_recipe,,A019;F006;G008;T012,173468,
+puri,Puri,poori,bread,ifct_recipe,,A019;T012,173468,Deep fried; oil uptake must be assumed
+naan,Naan,,bread,usda_dish,,A018,2707613,USDA cooked entry; maida code kept for a recipe check
+bhatura,Bhatura,bhature,bread,ifct_recipe,,A018;T012,171284;173468,Deep fried; oil uptake must be assumed
+idli,Idli,idly,south_indian,ifct_recipe,,A014;B003,173468,USDA cooked entry 2708346 for cross-check
+plain_dosa,Plain dosa,dosa;dosai,south_indian,ifct_recipe,,A014;B003;T012,173468,USDA cooked entry 2708347 for cross-check
+masala_dosa,Masala dosa,,south_indian,ifct_recipe,,A014;B003;F006;G017;G033;T012,173468,
+uttapam,Uttapam,uthappam,south_indian,ifct_recipe,,A014;B003;G017;D075;T012,173468,
+medu_vada,Medu vada,vada;vadai;ulundu vadai,south_indian,ifct_recipe,,B003;G031;G010;T012,173468,Deep fried; oil uptake must be assumed
+upma,Upma,rava upma;uppuma,south_indian,ifct_recipe,,A022;G017;G010;H013;T012,173468,
+pongal,Ven pongal,pongal,south_indian,ifct_recipe,,A015;B010;G031;H005;T013,173468,
+dal_makhani,Dal makhani,black dal,dal,ifct_recipe,,B004;B020;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Cream not yet matched
+moong_dal,Moong dal,mung dal,dal,ifct_recipe,,B010;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+palak_paneer,Palak paneer,,paneer,ifct_recipe,,C033;L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,USDA cooked entry 2709631 for cross-check
+paneer_butter_masala,Paneer butter masala,paneer makhani,paneer,ifct_recipe,,L003;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Cream not yet matched
+matar_paneer,Matar paneer,mutter paneer,paneer,ifct_recipe,,D061;L003;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+aloo_gobi,Aloo gobi,aloo gobhi,vegetable,ifct_recipe,,F006;D036;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+bhindi_masala,Bhindi masala,bhindi fry;okra fry,vegetable,ifct_recipe,,D056;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+baingan_bharta,Baingan bharta,brinjal bharta,vegetable,ifct_recipe,,D031;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+cabbage_poriyal,Cabbage poriyal,cabbage sabzi;cabbage thoran,vegetable,ifct_recipe,,C015;H007;G010;H013;T012,173468,
+pav_bhaji,Pav bhaji,,snack,ifct_recipe,,F006;D061;D036;D033;G017;D075;G014;G011;T012;G033;G025;G022,173410;173468,Pav (bread roll) not yet matched
+chicken_curry,Chicken curry,,non_veg,ifct_recipe,,N002;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+butter_chicken,Butter chicken,murgh makhani,non_veg,ifct_recipe,,N002;H005;G017;D075;G014;G011;T012;G033;G025;G022,173410;171284;173468,Cream not yet matched
+egg_curry,Egg curry,anda curry,non_veg,ifct_recipe,,M004;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+fish_curry,Fish curry,,non_veg,ifct_recipe,,S006;E064;G017;D075;G014;G011;T012;G033;G025;G022,173468,Assumes rohu; change the code if another fish was served
+mutton_curry,Mutton curry,mutton rogan josh;goat curry,non_veg,ifct_recipe,,O001;G017;D075;G014;G011;T012;G033;G025;G022,173468,
+coconut_chutney,Coconut chutney,,side,ifct_recipe,,H007;B001;G008;G010;H013;T012,173468,
+samosa,Samosa,,snack,ifct_recipe,,A018;F006;D061;G025;T012,173468,Deep fried; oil uptake must be assumed
+gulab_jamun,Gulab jamun,,sweet,ifct_recipe,,L004;A018;T013,169655,Sugar syrup uptake must be assumed
+rice_kheer,Rice kheer,kheer,sweet,ifct_recipe,,A015;L002;H005;E058,169655,

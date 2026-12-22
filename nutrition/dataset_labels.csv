@@ -1,0 +1,92 @@
+dataset,label_index,label,dish_id
+ITD,1,Aloo Dry fry,aloo_dry_fry
+ITD,2,Avakaya Muddha Papu Rice,avakaya_pappu_rice
+ITD,3,Baby-Corn & Capsicum-Dry,baby_corn_capsicum
+ITD,4,Cabbage Pakodi,cabbage_pakodi
+ITD,5,Cabbage fry,cabbage_fry
+ITD,6,Capsicum Paneer Curry,capsicum_paneer
+ITD,7,Chakar-Pongal,chakkara_pongal
+ITD,8,Chole-Masala,chana_masala
+ITD,9,Cluster Beans Curry,cluster_beans_curry
+ITD,10,Cucumber-Raitha,raita
+ITD,11,Gobi Masala Curry,gobi_masala
+ITD,12,Gutti Vankaya Curry,gutti_vankaya
+ITD,13,Jeera Rice,jeera_rice
+ITD,14,Mixed Curry,mixed_veg_curry
+ITD,15,Muskmelon,muskmelon
+ITD,16,Rajma,rajma
+ITD,17,Rasgulla,rasgulla
+ITD,18,Sambar,sambar
+ITD,19,Tomato Rasam,rasam
+ITD,20,Vankaya-Ali-Karam,vankaya_ulli_karam
+ITD,21,Veg-Biriyani,veg_biryani
+ITD,22,aloo-curry,aloo_curry
+ITD,23,curd,curd
+ITD,24,dal,dal_tadka
+ITD,25,fresh-chutney,chutney
+ITD,26,green-salad,salad
+ITD,27,Moong-Beans-Curry,moong_beans_curry
+ITD,28,khichdi,khichdi
+ITD,29,lemon-rice,lemon_rice
+ITD,30,live-roti-with-ghee,roti_with_ghee
+ITD,31,non-spicy-curry-bottle-gourd,bottle_gourd_curry
+ITD,32,papad,papad
+ITD,33,plain-rice,steamed_rice
+ITD,34,watermelon,watermelon
+ITD,35,Aloo-Fry,aloo_fry
+ITD,36,Banana,banana
+ITD,37,Mix-Fruit,mixed_fruit
+ITD,38,Non-Spicy-Baby-Corn & Capsicum-Dry,non_spicy_baby_corn_capsicum
+ITD,39,Sweet,sweet_unspecified
+ITD,40,Tomato-Rice,tomato_rice
+ITD,41,fried-papad-rings,fried_papad_rings
+ITD,42,gravy,gravy_unspecified
+ITD,43,ivy-gourd-fry,ivy_gourd_fry
+ITD,44,mango-pickle,mango_pickle
+ITD,45,papad-chat,papad_chaat
+ITD,46,pepper-rasam,pepper_rasam
+ITD,47,pineapple,pineapple
+ITD,48,corn-fry,corn_fry
+ITD,49,paneer-curry,paneer_curry
+ITD,50,semiya,semiya
+WED,1,Bottle-gourd-curry,bottle_gourd_curry
+WED,2,aloo-capsicum,aloo_capsicum
+WED,3,aloo-curry,aloo_curry
+WED,4,aloo-fry,aloo_fry
+WED,5,beans-curry,beans_curry
+WED,6,beetroot-kobari,beetroot_coconut
+WED,7,beetroot-poriyal,beetroot_poriyal
+WED,8,bisi-bele-bath,bisi_bele_bath
+WED,9,boondi,boondi
+WED,10,cabbage-dry,cabbage_fry
+WED,11,channa-brinjal,channa_brinjal
+WED,12,chicken-dum-biryani,chicken_biryani
+WED,13,chutney,chutney
+WED,14,curd,curd
+WED,15,dondakaya-fry,ivy_gourd_fry
+WED,16,kakarakaya-fry,bitter_gourd_fry
+WED,17,kofta-curry,kofta_curry
+WED,18,leaf-dal,leaf_dal
+WED,19,mango-pickle,mango_pickle
+WED,20,masoor-dal,masoor_dal
+WED,21,mirchi-ka-salan,mirchi_ka_salan
+WED,22,muddha-pappu,muddha_pappu
+WED,23,non-spicy-curry,non_spicy_curry
+WED,24,non-spicy-dal,non_spicy_dal
+WED,25,pachi-pulusu,pachi_pulusu
+WED,26,papad,papad
+WED,27,payasam,payasam
+WED,28,phulka,chapati
+WED,29,raita,raita
+WED,30,rajma,rajma
+WED,31,rasam,rasam
+WED,32,salad,salad
+WED,33,sambar,sambar
+WED,34,steamed-rice,steamed_rice
+WED,35,tomato-pappu,tomato_pappu
+WED,36,veg-dum-briyani,veg_biryani
+WED,37,veg-pulao,veg_pulao
+WED,38,Watermelon,watermelon
+WED,39,Papaya,papaya
+WED,40,Banana,banana
+WED,41,Muskmelon,muskmelon
