@@ -164,7 +164,7 @@ def prepare_photo(path) -> bytes:
 def identify(photo: bytes, vlm: VLM) -> tuple[list[SeenDish], int]:
     """Step 1: dishes and grams, with names mapped to our dish_ids. The hybrid pipeline uses this too."""
     dishes = load_dishes()
-    menu = "\n".join(f"- {d}: {r['display_name']}" for d, r in dishes.items() if r["datasets"])
+    menu = "\n".join(f"- {d}: {r['display_name']}" for d, r in dishes.items())
     answer, latency = vlm.ask(DISHES_PROMPT.format(dishes=menu), photo, SeenDishes, _check_names)
     index = build_index(dishes)
     for dish in answer.dishes:
@@ -179,28 +179,33 @@ def _check_names(answer: SeenDishes):
             raise ValueError(f"dish_id {dish.dish_id!r} must contain English letters")
 
 
+def estimate_nutrients(photo: bytes, seen: list[SeenDish], vlm: VLM) -> tuple[list[Item], int]:
+    """Step 2: the model's own nutrient estimate for each portion."""
+    if not seen:
+        return [], 0
+
+    def same_portions(answer: PortionList):
+        got, want = [slug(p.dish_id) for p in answer.portions], [d.dish_id for d in seen]
+        if got != want:
+            raise ValueError(f"expected exactly these dish_ids in this order: {want}")
+
+    portions = "\n".join(f"- {d.dish_id}: {d.grams:g} g" for d in seen)
+    answer, latency = vlm.ask(NUTRIENTS_PROMPT.format(portions=portions), photo, PortionList, same_portions)
+    return [Item(dish=d.dish_id, confidence=d.confidence, grams=d.grams,
+                 nutrients=Nutrients(**p.model_dump(exclude={"dish_id"})),
+                 source=f"VLM estimate ({vlm.model}), not from a nutrition table")
+            for d, p in zip(seen, answer.portions)], latency
+
+
 def analyze(path, vlm: VLM | None = None) -> MealResult:
     vlm = vlm or VLM()
     photo = prepare_photo(path)
-    seen, latency = identify(photo, vlm)
-    items = []
-    if seen:
-        def same_portions(answer: PortionList):
-            got, want = [slug(p.dish_id) for p in answer.portions], [d.dish_id for d in seen]
-            if got != want:
-                raise ValueError(f"expected exactly these dish_ids in this order: {want}")
-
-        portions = "\n".join(f"- {d.dish_id}: {d.grams:g} g" for d in seen)
-        answer, ms = vlm.ask(NUTRIENTS_PROMPT.format(portions=portions), photo, PortionList, same_portions)
-        latency += ms
-        items = [Item(dish=d.dish_id, confidence=d.confidence, grams=d.grams,
-                      nutrients=Nutrients(**p.model_dump(exclude={"dish_id"})),
-                      source=f"VLM estimate ({vlm.model}), not from a nutrition table")
-                 for d, p in zip(seen, answer.portions)]
-    return MealResult(pipeline="vlm", items=items, totals=sum_nutrients(items), latency_ms=latency)
+    seen, first = identify(photo, vlm)
+    items, second = estimate_nutrients(photo, seen, vlm)
+    return MealResult(pipeline="vlm", items=items, totals=sum_nutrients(items), latency_ms=first + second)
 
 
-def run_batch(photos_csv, out, vlm: VLM | None = None) -> list[str]:
+def run_batch(photos_csv, out, vlm: VLM | None = None, analyze=analyze) -> list[str]:
     """Write one line per photo for eval/evaluate.py. Returns the photos that failed."""
     vlm = vlm or VLM()
     photos_csv = Path(photos_csv)
@@ -221,18 +226,18 @@ def run_batch(photos_csv, out, vlm: VLM | None = None) -> list[str]:
     return failed
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(analyze=analyze, name="vlm", doc=__doc__):
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("photo", nargs="?")
     ap.add_argument("--batch", metavar="CSV")
-    ap.add_argument("--out", default="vlm.jsonl")
+    ap.add_argument("--out", default=f"{name}.jsonl")
     args = ap.parse_args()
     if bool(args.photo) == bool(args.batch):
         ap.error("give either one photo or --batch photos.csv")
     try:
         if args.photo:
             print(analyze(args.photo).model_dump_json(indent=2))
-        elif failed := run_batch(args.batch, args.out):
+        elif failed := run_batch(args.batch, args.out, analyze=analyze):
             raise SystemExit(f"{len(failed)} photos failed. Run the same command again to retry only those.")
     except VLMError as e:
         raise SystemExit(str(e))

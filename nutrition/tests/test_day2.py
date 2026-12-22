@@ -16,9 +16,8 @@ class TableTest(unittest.TestCase):
         self.assertEqual(saved, [{k: str(v) for k, v in row.items()} for row in build()],
                          "run: python -m nutrition.table")
 
-    def test_every_matchable_dataset_dish_is_in_the_table(self):
-        want = {d for d, r in self.dishes.items()
-                if r["datasets"] and r["match_type"] != "needs_label_check"}
+    def test_every_matchable_dish_is_in_the_table(self):
+        want = {d for d, r in self.dishes.items() if r["match_type"] != "needs_label_check"}
         self.assertEqual(set(self.table), want)
 
     def test_recipes_use_the_codes_listed_in_dishes_csv(self):
