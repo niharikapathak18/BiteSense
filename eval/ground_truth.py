@@ -19,8 +19,9 @@ from nutrition.table import load_table, nutrients_for
 URL = ("https://raw.githubusercontent.com/yasharora102/Indian_Thali_ICVGIP2025/main/"
        "weight_estimation/all_food_data.json")
 OUT = Path(__file__).parent / "ground_truth.csv"
+PUBLISHED = Path(__file__).parent / "published_kcal.csv"
 NUTRIENTS = ("kcal", "protein_g", "carbs_g", "fat_g", "sodium_mg")
-COLUMNS = ("plate_id", "dish_id", "grams", *NUTRIENTS, "flag")
+COLUMNS = ("plate_id", "dish_id", "grams", *NUTRIENTS, "published_kcal", "flag")
 
 
 def _standard_portions(weights) -> set:
@@ -37,9 +38,24 @@ def _standard_portions(weights) -> set:
             if len(v) >= 10 and Counter(v).most_common(1)[0][1] >= 0.9 * len(v)}
 
 
+def published_kcal_per_g() -> dict[str, float]:
+    """The dataset authors' own calories per gram, from their six labelled example plates.
+
+    They do not come from our nutrition table, so they are an independent check on it.
+    """
+    index, grams, kcal = build_index(), Counter(), Counter()
+    with open(PUBLISHED, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            dish_id = resolve(row["label"], index)
+            grams[dish_id] += float(row["grams"])
+            kcal[dish_id] += float(row["kcal"])
+    return {d: kcal[d] / grams[d] for d in grams}
+
+
 def make_row(plate_id, dish_id, grams, table) -> dict:
     """One dish on one plate. flag is "bad_weight", "no_nutrition" or ""."""
-    row = {"plate_id": plate_id, "dish_id": dish_id, "grams": grams, **dict.fromkeys(NUTRIENTS, ""), "flag": ""}
+    row = {"plate_id": plate_id, "dish_id": dish_id, "grams": grams, **dict.fromkeys(NUTRIENTS, ""),
+           "published_kcal": "", "flag": ""}
     if grams <= 0:
         row["flag"] = "bad_weight"
     elif dish_id not in table:
@@ -59,6 +75,7 @@ def save(rows, path):
 def build(weights: dict) -> list[dict]:
     """flag is one of: "", standard_portion, no_nutrition (dish has no recipe), bad_weight (0 g)."""
     index, table, standard = build_index(), load_table(), _standard_portions(weights)
+    published = published_kcal_per_g()
     rows = []
     for date, plates in weights.items():
         for plate, items in plates.items():
@@ -70,23 +87,30 @@ def build(weights: dict) -> list[dict]:
                 row = make_row(f"{date}/{plate}", dish_id, grams, table)
                 if not row["flag"] and (date, label) in standard:
                     row["flag"] = "standard_portion"
+                if grams > 0 and dish_id in published:
+                    row["published_kcal"] = round(published[dish_id] * grams, 1)
                 rows.append(row)
     return rows
 
 
 def load(path=OUT) -> dict[str, dict]:
-    """plate_id -> {"grams": {dish: g}, "nutrients": {...} or None}.
+    """plate_id -> {"grams": {dish: g}, "nutrients": {...} or None, "published_kcal": total or None}.
 
-    nutrients is None when any dish on the plate has no value, because its total would be too low.
+    A total is None when any dish on the plate has no value, because it would be too low.
     A dish with a bad weight stays in "grams" as None: it was on the plate, its mass is unknown.
     """
     plates = {}
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            plate = plates.setdefault(row["plate_id"], {"grams": {}, "nutrients": dict.fromkeys(NUTRIENTS, 0.0)})
+            plate = plates.setdefault(row["plate_id"], {"grams": {}, "nutrients": dict.fromkeys(NUTRIENTS, 0.0),
+                                                       "published_kcal": 0.0})
             if row["dish_id"] in plate["grams"]:
                 raise ValueError(f"{row['dish_id']} is listed twice on {row['plate_id']}")
             plate["grams"][row["dish_id"]] = None if row["flag"] == "bad_weight" else float(row["grams"])
+            if not row.get("published_kcal"):
+                plate["published_kcal"] = None
+            elif plate["published_kcal"] is not None:
+                plate["published_kcal"] += float(row["published_kcal"])
             if row["kcal"] == "":
                 plate["nutrients"] = None
             elif plate["nutrients"] is not None:
@@ -110,6 +134,7 @@ def main():
     complete = [p for p in plates.values() if p["nutrients"]]
     print(f"{len(plates)} plates, {len(rows)} dishes, flags: {dict(Counter(r['flag'] or 'ok' for r in rows))}")
     print(f"{len(complete)} plates have complete nutrient totals")
+    print(f"{sum(p['published_kcal'] is not None for p in plates.values())} plates have a complete published calorie total")
 
 
 if __name__ == "__main__":

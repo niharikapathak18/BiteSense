@@ -4,6 +4,7 @@
 | --- | --- |
 | `ground_truth.py` | Turns the published plate weights into true kcal and macros |
 | `ground_truth.csv` | The result: 282 plates, 3,279 dishes. Built, don't edit |
+| `published_kcal.csv` | The dataset authors' own grams and calories, read from their six labelled example plates |
 | `own_plates.py` | Reads our own weighed plates and photos |
 | `evaluate.py` | Scores all three pipelines on the same photos and prints one table |
 
@@ -34,8 +35,18 @@ python -m eval.evaluate vlm.jsonl hybrid.jsonl --truth own/ground_truth.csv
   calories are not. The conventional and hybrid pipelines use the same table, so an error in it
   cancels out for them but counts against the direct VLM. Say this in the paper, and lead with
   dish F1 and mass error, which do not depend on the table.
+- **`published_kcal` is a second reference that does not use our table.** It comes from the authors'
+  video of example plates (`WED_Annotated_Examples.mp4`). All 68 weights in it match the published
+  weights. It covers 30 of the 41 labels and gives 173 plates a full total, including all 63 with
+  "non-spicy-curry". `evaluate.py` reports it as `published_kcal_*`. Report both.
+- On the 110 plates with both totals, ours is a median 13% lower. The largest differences that matter:
+  non-spicy dal (72 against 187 kcal per 100 g), sambar (59 against 114), rajma (108 against 165) and
+  chutney (200 against 50). We do not know how the authors got their calories, so neither side is
+  proven right, and our recipes were not changed to match.
 - 218 of 282 plates have a full calorie total. 63 have "non-spicy-curry", which has no nutrition match
-  yet, and one has a 0 g rice entry. The other 64 still count for dish and mass scores.
+  in our table (the bowls in the
+  video show different vegetables on different days), and one has a 0 g rice entry. These 64 still count
+  for dish and mass scores.
 - `standard_portion` (476 rows): at least 90% of that day's plates share one weight, for example
   curd at 177 g on all 30. They look copied, not weighed one by one. They are kept in the scores.
 - mAP@50 and mIoU need the mask files and come from the vision evaluation.
