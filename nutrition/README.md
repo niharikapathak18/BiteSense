@@ -13,6 +13,7 @@ Niharika's layer: turns "which dish, how many grams" into calories and macros wi
 | `nutrients_per_100g.csv` | The result: kcal and macros per 100 g cooked. Built by `table.py`, don't edit |
 | `table.py` | Builds that table, and `nutrients_for("dal_tadka", 180)` for the hybrid pipeline |
 | `indb_comparison.csv` | Our kcal next to the Indian Nutrient Databank's, for 27 dishes |
+| `vlm.py` | Direct VLM pipeline: photo in, dishes, grams and nutrients out |
 | `dishes.py` | Loads the tables and turns any spelling ("Roti") into a dish_id ("chapati") |
 
 ```
@@ -21,6 +22,23 @@ python -m unittest discover -s nutrition/tests -t .
 python -m nutrition.dishes --check classes.txt
 python -m nutrition.table      # rebuild after editing a recipe
 ```
+
+## Direct VLM pipeline
+
+1. Copy `.env.example` to `.env` and paste your API key there. Git ignores `.env`. The repo is public,
+   so never put the key anywhere else.
+2. Try one photo: `python -m nutrition.vlm plate.jpg`
+3. Run many: `python -m nutrition.vlm --batch photos.csv --out vlm.jsonl`, then score `vlm.jsonl` with
+   `eval/evaluate.py`. `photos.csv` has the columns `image_id,plate_id,path`.
+
+- The model is a setting, so models can be compared on the same photos without changing code.
+  Choose it on training plates, never on test plates.
+- The model picks from our dish list, so its names can be scored. A dish it names outside the list is
+  kept and counts as wrong.
+- Answers are saved in `.cache/vlm`. Rerunning is free, and a stopped batch continues. Editing a prompt
+  or changing the model asks again.
+- Photos are shrunk to 1024 px and stripped of location data before they are sent. On Google's free
+  tier, what you send may be used to improve its products, so send food only, no people.
 
 ## The datasets
 
