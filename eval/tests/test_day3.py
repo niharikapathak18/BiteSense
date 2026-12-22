@@ -1,10 +1,12 @@
+import csv
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from eval.evaluate import evaluate
-from eval.ground_truth import build, load
+from eval.ground_truth import PUBLISHED, build, load
+from nutrition.dishes import build_index, resolve
 from nutrition.table import load_table, nutrients_for
 
 
@@ -32,6 +34,15 @@ class GroundTruthTest(unittest.TestCase):
         want = sum(table[d]["kcal"] * g / 100 for d, g in plate["grams"].items())
         self.assertAlmostEqual(plate["nutrients"]["kcal"], want, delta=1)
 
+    def test_published_plates_match_the_weights(self):
+        plates, index, totals = load(), build_index(), {}
+        with open(PUBLISHED, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                self.assertEqual(plates[row["plate_id"]]["grams"][resolve(row["label"], index)], float(row["grams"]))
+                totals[row["plate_id"]] = totals.get(row["plate_id"], 0) + float(row["kcal"])
+        for plate_id, total in totals.items():
+            self.assertAlmostEqual(plates[plate_id]["published_kcal"], total, delta=3)
+
     def test_problem_rows_are_flagged(self):
         rows = build({"d": {
             "a": [{"food_item": "steamed-rice", "weight": 0}],
@@ -40,6 +51,8 @@ class GroundTruthTest(unittest.TestCase):
         self.assertEqual([r["flag"] for r in rows[:3]], ["bad_weight", "no_nutrition", "standard_portion"])
         with self.assertRaises(ValueError):
             build({"d": {"a": [{"food_item": "pizza", "weight": 90}]}})
+        self.assertEqual(rows[0]["published_kcal"], "")
+        self.assertGreater(rows[1]["published_kcal"], 0)  # the authors have calories for this dish, we do not
 
 
 class EvaluateTest(unittest.TestCase):
@@ -79,6 +92,13 @@ class EvaluateTest(unittest.TestCase):
         [r] = evaluate([f], {"p1"}, self.truth)
         self.assertAlmostEqual(r["kcal_mae"], 40)
         self.assertAlmostEqual(r["kcal_bias"], -40)
+
+    def test_published_calories_are_scored_separately(self):
+        self.truth["p2"]["published_kcal"] = 100.0
+        f = self.save("a", ("2", "p2", meal("vlm", ("curd", 100))))
+        [r] = evaluate([f], {"p2"}, self.truth)
+        self.assertEqual((r["nutrient_photos"], r["published_photos"]), (0, 1))
+        self.assertAlmostEqual(r["published_kcal_bias"], nutrients_for("curd", 100)["nutrients"]["kcal"] - 100)
 
     def test_a_split_dish_is_added_up(self):
         f = self.save("a", ("1", "p1", meal("vlm", ("steamed_rice", 120), ("steamed_rice", 80), ("dal_tadka", 100))))

@@ -55,6 +55,7 @@ def _errors(pairs) -> dict:
 def score(predictions, truth) -> dict:
     tp, fp, fn = Counter(), Counter(), Counter()
     dish_mass, plate_nutrients, relative_kcal = [], defaultdict(list), []
+    published = []
     for plate_id, result in predictions.values():
         true = truth[plate_id]
         grams = defaultdict(float)
@@ -68,6 +69,9 @@ def score(predictions, truth) -> dict:
             for n in MACROS:
                 plate_nutrients[n].append((getattr(result.totals, n), true["nutrients"][n]))
             relative_kcal.append(abs(result.totals.kcal - true["nutrients"]["kcal"]) / true["nutrients"]["kcal"])
+
+        if true.get("published_kcal"):
+            published.append((result.totals.kcal, true["published_kcal"]))
 
     # Macro-F1 averages over dishes really present, so one invented dish name does not add a class.
     # Invented dishes still cost precision and micro-F1.
@@ -89,6 +93,10 @@ def score(predictions, truth) -> dict:
         out |= {f"{macro}_mae": e["mae"], f"{macro}_rmse": e["rmse"]}
     out["kcal_bias"] = _errors(plate_nutrients["kcal"])["bias"]
     out["kcal_mape_pct"] = 100 * mean(relative_kcal) if relative_kcal else None
+    # The same calories against the dataset authors' values, which do not come from our nutrition table.
+    e = _errors(published)
+    out |= {"published_photos": len(published), "published_kcal_mae": e["mae"], "published_kcal_bias": e["bias"],
+            "published_kcal_mape_pct": 100 * mean(abs(p - t) / t for p, t in published) if published else None}
     out["latency_ms_median"] = median(r.latency_ms for _, r in predictions.values())
     return out
 
