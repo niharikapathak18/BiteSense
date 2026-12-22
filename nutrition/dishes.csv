@@ -42,7 +42,7 @@ channa_brinjal,Chana brinjal,,legume,ifct_recipe,WED,B002;D031;G017;D075;G014;G0
 gobi_masala,Gobi masala,,vegetable,ifct_recipe,ITD,D036;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 gutti_vankaya,Gutti vankaya,stuffed brinjal curry,vegetable,ifct_recipe,ITD,D031;H012;H011;H007;E064;G017;D075;G014;G011;T012;G033;G025;G022,173468,
 vankaya_ulli_karam,Vankaya ulli karam,vankaya ali karam,vegetable,ifct_recipe,ITD,D031;G017;G022;G011;T012,173468,CHECK: read as brinjal with onion-chilli paste
-bottle_gourd_curry,Bottle gourd curry,lauki curry,vegetable,ifct_recipe,ITD;WED,D007;G017;H013;G010;T012,173468,
+bottle_gourd_curry,Bottle gourd curry,lauki curry,vegetable,ifct_recipe,ITD;WED,D007;G017;G010;H013;T012,173468,
 non_spicy_curry,Non-spicy curry (unspecified),,vegetable,needs_label_check,WED,,,CHECK: which vegetable? On 63 weighed plates
 kofta_curry,Kofta curry,,vegetable,ifct_recipe,WED,D007;B001;G017;D075;G014;G011;T012;G033;G025;G022,173468,CHECK: assumes bottle gourd kofta; frying oil assumed
 ivy_gourd_fry,Ivy gourd fry,dondakaya fry;tindora fry,vegetable,ifct_recipe,ITD;WED,D055;G033;G022;T012,173468,IFCT lists ivy gourd as Kovai

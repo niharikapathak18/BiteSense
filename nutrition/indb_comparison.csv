@@ -1,0 +1,28 @@
+dish_id,indb_code,indb_name,our_kcal,our_kcal_low,our_kcal_high,indb_kcal,indb_inside_our_range
+steamed_rice,ASC113,Boiled rice (Uble chawal),127.3,110.7,149.7,117.2,yes
+jeera_rice,BFP134,Cumin pulao (Jeera/Zeera pulao),150.9,120.4,192.1,135.2,yes
+lemon_rice,ASC124,"Lemon rice (Pulihora, Elumichai sadam, Chitranna)",164.8,130.7,211.0,176.3,yes
+veg_pulao,ASC115,Mixed vegetable pulao,131.8,104.1,169.4,113.0,yes
+veg_biryani,ASC123,Vegetable biryani/biriyani,141.6,108.5,186.2,174.6,yes
+khichdi,ASC487,Vegetable khichdi/khichri,97.8,77.8,124.9,143.2,no
+chapati,ASC096,Chapati/Roti,242.7,211.0,285.5,202.3,no
+sambar,ASC167,Sambar,58.8,45.7,76.6,96.9,no
+rasam,BFP176,Rasam with tamarind (Puli rasam/ Chintapandu rasam/ Charu/Saaru),20.2,14.8,27.6,26.7,yes
+leaf_dal,BFP172,Arhar with spinach (Arhar dal aur palak),91.2,72.0,117.1,52.8,no
+masoor_dal,ASC157,Whole masoor (Masoor ki dal),94.1,74.6,120.6,54.1,no
+moong_beans_curry,BFP178,Green gram whole with baghar (Sabut moong dal with tadka),98.5,75.3,129.8,63.4,no
+chana_masala,ASC162,Chickpeas curry (Safed channa curry),109.5,82.5,146.1,163.4,no
+rajma,ASC165,Kidney bean curry (Rajmah curry),108.2,83.1,142.0,143.7,no
+aloo_curry,BFP239,Potato curry (Aloo ki sabzi),78.1,55.6,108.6,89.6,yes
+aloo_fry,ASC178,Dry potato (Sookhe aloo),153.9,102.5,223.4,103.1,yes
+aloo_capsicum,ASC172,Potato capsicum (Shimla mirch aloo),98.7,68.4,139.6,125.5,yes
+beans_curry,ASC179,Beans with coconut (Nariyal aur sem/phali; Beans thoran),106.8,76.8,147.4,131.6,yes
+paneer_curry,ASC195,Paneer curry,131.0,97.8,176.0,176.5,no
+capsicum_paneer,ASC226,Kadhai Paneer,137.5,104.9,181.6,108.0,yes
+gutti_vankaya,ASC187,Stuffed brinjal (Bharwa baingan),131.8,95.1,181.6,93.0,no
+raita,ASC273,Cucumber raita (Kheere ka raita),48.2,41.9,56.7,59.1,no
+chutney,ASC386,Coconut chutney (Nariyal ki chutney),199.8,164.6,247.6,265.9,no
+mango_pickle,ASC507,Mango pickle (Aam ka achaar),222.5,128.2,350.0,192.1,yes
+payasam,ASC285,Vermicelli kheer (Semiya/Seviyan ki kheer),136.2,114.3,165.9,120.1,yes
+semiya,ASC285,Vermicelli kheer (Semiya/Seviyan ki kheer),154.2,125.0,193.7,120.1,no
+rasgulla,BFP392,Rasgulla,188.5,163.9,221.8,118.6,no
