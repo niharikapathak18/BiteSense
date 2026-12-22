@@ -71,9 +71,9 @@ S006,Rohu,IFCT 2017,102.3,19.71,0.0,2.39,0.0,35.6,"IFCT 2017, energy kJ/4.184"
 T004,Gingelly oil,IFCT 2017,900.0,0.0,0.0,100.0,0.0,0.0,"IFCT 2017, energy blank in source so 9 kcal/g fat used"
 T012,Sunflower oil,IFCT 2017,900.0,0.0,0.0,100.0,0.0,0.0,"IFCT 2017, energy blank in source so 9 kcal/g fat used"
 T013,Ghee,IFCT 2017,900.0,0.0,0.0,100.0,0.0,0.0,"IFCT 2017, energy blank in source so 9 kcal/g fat used"
-171284,"Yogurt, plain, whole milk",USDA FDC,,,,,,,ID confirmed on third-party mirrors only; values to fetch from FDC
-169655,"Sugars, granulated",USDA FDC,,,,,,,ID confirmed on third-party mirrors only; values to fetch from FDC
-173410,"Butter, salted",USDA FDC,,,,,,,ID confirmed on third-party mirrors only; values to fetch from FDC
+171284,"Yogurt, plain, whole milk",USDA FDC,61,3.47,4.66,3.25,0,46,"SR Legacy value read from getfoodfacts.com on 2026-12-22, recheck on FDC"
+169655,"Sugars, granulated",USDA FDC,387,0,100,0,0,1,"SR Legacy value read from getfoodfacts.com on 2026-12-22, recheck on FDC"
+173410,"Butter, salted",USDA FDC,717,0.85,0.06,81.1,0,643,"SR Legacy value read from getfoodfacts.com on 2026-12-22, recheck on FDC"
 173468,"Salt, table",USDA FDC,0,0,0,0,,38800,FDC API 2026-12-22
 168106,Papad,USDA FDC,371,25.6,59.9,3.25,,1740,FDC API 2026-12-22
 2707613,"Bread, naan",USDA FDC,311,11.09,50.23,7.28,,508,FDC API 2026-12-22
@@ -82,3 +82,4 @@ T013,Ghee,IFCT 2017,900.0,0.0,0.0,100.0,0.0,0.0,"IFCT 2017, energy blank in sour
 2708347,"Dosa, plain",USDA FDC,210,5.7,37.04,4.05,,309,FDC API 2026-12-22 (cross-check)
 2707427,Dal,USDA FDC,145,8.6,19.17,4.31,,309,FDC API 2026-12-22 (cross-check)
 2709631,Palak Paneer,USDA FDC,101,5.42,4.28,7.02,,242,FDC API 2026-12-22 (cross-check)
+170859,"Cream, fluid, heavy whipping",USDA FDC,340,2.84,2.84,36.1,0,27,"SR Legacy value read from getfoodfacts.com on 2026-12-22, recheck on FDC"

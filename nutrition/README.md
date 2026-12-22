@@ -8,12 +8,18 @@ Niharika's layer: turns "which dish, how many grams" into calories and macros wi
 | `dishes.csv` | Dish list, with the IFCT 2017 codes and USDA FDC ids each dish is built from |
 | `ingredients.csv` | Values per 100 g for every code used in `dishes.csv` |
 | `dataset_labels.csv` | Every class label in the team's two datasets, with its dish_id |
+| `recipes.csv` | Raw grams of each ingredient per dish. **Edit this to correct a recipe** |
+| `cooked_weights.csv` | Weight of the finished dish made from that recipe |
+| `nutrients_per_100g.csv` | The result: kcal and macros per 100 g cooked. Built by `table.py`, don't edit |
+| `table.py` | Builds that table, and `nutrients_for("dal_tadka", 180)` for the hybrid pipeline |
+| `indb_comparison.csv` | Our kcal next to the Indian Nutrient Databank's, for 27 dishes |
 | `dishes.py` | Loads the tables and turns any spelling ("Roti") into a dish_id ("chapati") |
 
 ```
 pip install -r nutrition/requirements.txt
 python -m unittest discover -s nutrition/tests -t .
 python -m nutrition.dishes --check classes.txt
+python -m nutrition.table      # rebuild after editing a recipe
 ```
 
 ## The datasets
@@ -43,12 +49,22 @@ Things seen in the published gram file (`weight_estimation/all_food_data.json`),
   have no nutrition match, because the label does not say what the food is.
 - `match_type`: `ifct_single` is one IFCT food, `ifct_recipe` is built from IFCT ingredients,
   `usda_dish` and `usda_only` are USDA entries, `usda_recipe` has a USDA main ingredient.
-- IFCT values are for **raw** ingredients. Recipe grams, cooked yield and oil are the Day 2 step, so
-  nothing here is a per-dish calorie value yet.
-- The ingredient lists are typical recipes, not measured ones. Regional names were read by Claude: have a Telugu speaker check them.
-- Curd, sugar and butter have USDA ids but blank values. Cream and pav have no match yet.
+- **Recipe grams, oil and cooked weights are estimates written by Claude**, not measured and not from
+  the dataset. Say so in the paper, or replace them with a cited recipe source.
+- `kcal_low` and `kcal_high` show the effect of 50% less or more oil and a cooked weight 15% heavier
+  or lighter. They are a sensitivity range, not a confidence interval.
+- `status`: `direct` is a database value, `estimated_recipe` is computed, `check_label` also depends on
+  a guess about what the label means.
+- Checked against USDA cooked entries: rice 127 vs 129 kcal; dal 109 vs 145 kcal (USDA FDC 2707427).
+- Compared with 27 similar recipes in the Indian Nutrient Databank (`indb_comparison.csv`): the databank
+  value is inside our low-high range for 13, and the typical gap is about 25%. Its recipes differ from
+  ours, so this is a plausibility check. Its deep-fried and kofta entries count all the frying oil
+  (pakora 675 kcal), so they were left out. After the comparison, the cooked weights of sambar,
+  payasam and semiya were changed; nothing else was tuned to match.
+- Curd, sugar, butter and cream values come from a mirror of USDA SR Legacy. Recheck them on FDC.
 - IFCT values were read from the transcription at github.com/nodef/ifct2017 (AGPL-3.0), which stores
-  0 energy for oils and ghee. Those two rows use 9 kcal per gram of fat. Spot-check against the book.
+  0 energy for oils and ghee. Those rows use 9 kcal per gram of fat. Spot-check against the book.
 - IFCT carbohydrate excludes fibre; USDA carbohydrate includes it. Keep that in mind when mixing them.
 
 Cite: Longvah et al. (2017), Indian Food Composition Tables, NIN Hyderabad; USDA FoodData Central.
+Vijayakumar et al. (2024), Development of an Indian Food Composition Database, Curr Dev Nutr 8(7):103790.
