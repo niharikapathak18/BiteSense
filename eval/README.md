@@ -4,6 +4,7 @@
 | --- | --- |
 | `ground_truth.py` | Turns the published plate weights into true kcal and macros |
 | `ground_truth.csv` | The result: 282 plates, 3,279 dishes. Built, don't edit |
+| `own_plates.py` | Reads our own weighed plates and photos |
 | `evaluate.py` | Scores all three pipelines on the same photos and prints one table |
 
 ```
@@ -14,6 +15,18 @@ python -m unittest discover -s eval/tests -t .
 
 Each pipeline writes one line per photo:
 `{"image_id": "IMG_01.jpg", "plate_id": "20250512/Set1", "result": {...MealResult...}}`
+
+## Our own plates
+
+`weights.csv` has the columns `plate_id,dish,grams`, one row per dish. Photos are named `P01_top.jpg`,
+`P01_side.jpg`. Photos of people, or with private things in view, must not go into this public repo.
+
+```
+python -m eval.own_plates own/weights.csv own/photos
+python -m nutrition.vlm    --batch own/photos.csv --out vlm.jsonl
+python -m nutrition.hybrid --batch own/photos.csv --out hybrid.jsonl
+python -m eval.evaluate vlm.jsonl hybrid.jsonl --truth own/ground_truth.csv
+```
 
 ## What to know before using the numbers
 

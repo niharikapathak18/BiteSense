@@ -37,6 +37,25 @@ def _standard_portions(weights) -> set:
             if len(v) >= 10 and Counter(v).most_common(1)[0][1] >= 0.9 * len(v)}
 
 
+def make_row(plate_id, dish_id, grams, table) -> dict:
+    """One dish on one plate. flag is "bad_weight", "no_nutrition" or ""."""
+    row = {"plate_id": plate_id, "dish_id": dish_id, "grams": grams, **dict.fromkeys(NUTRIENTS, ""), "flag": ""}
+    if grams <= 0:
+        row["flag"] = "bad_weight"
+    elif dish_id not in table:
+        row["flag"] = "no_nutrition"
+    else:
+        row.update(nutrients_for(dish_id, grams, table)["nutrients"])
+    return row
+
+
+def save(rows, path):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def build(weights: dict) -> list[dict]:
     """flag is one of: "", standard_portion, no_nutrition (dish has no recipe), bad_weight (0 g)."""
     index, table, standard = build_index(), load_table(), _standard_portions(weights)
@@ -48,16 +67,9 @@ def build(weights: dict) -> list[dict]:
                 dish_id = resolve(label, index)
                 if dish_id is None:
                     raise ValueError(f"{label!r} on {date}/{plate} is not in dataset_labels.csv")
-                row = {"plate_id": f"{date}/{plate}", "dish_id": dish_id, "grams": grams,
-                       **dict.fromkeys(NUTRIENTS, ""), "flag": ""}
-                if grams <= 0:
-                    row["flag"] = "bad_weight"
-                elif dish_id not in table:
-                    row["flag"] = "no_nutrition"
-                else:
-                    row.update(nutrients_for(dish_id, grams, table)["nutrients"])
-                    if (date, label) in standard:
-                        row["flag"] = "standard_portion"
+                row = make_row(f"{date}/{plate}", dish_id, grams, table)
+                if not row["flag"] and (date, label) in standard:
+                    row["flag"] = "standard_portion"
                 rows.append(row)
     return rows
 
@@ -93,10 +105,7 @@ def main():
         with urlopen(URL, timeout=60) as response:
             weights = json.load(response)
     rows = build(weights)
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    save(rows, OUT)
     plates = load()
     complete = [p for p in plates.values() if p["nutrients"]]
     print(f"{len(plates)} plates, {len(rows)} dishes, flags: {dict(Counter(r['flag'] or 'ok' for r in rows))}")

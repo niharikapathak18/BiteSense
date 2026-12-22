@@ -115,13 +115,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("predictions", nargs="+")
     ap.add_argument("--plates", help="CSV with a plate_id column, for example the test split")
+    ap.add_argument("--truth", help="ground truth CSV; default is the published plates")
     ap.add_argument("--out", help="also save the table as CSV")
     args = ap.parse_args()
     plates = None
     if args.plates:
         with open(args.plates, newline="", encoding="utf-8") as f:
             plates = {row["plate_id"] for row in csv.DictReader(f)}
-    rows = evaluate(args.predictions, plates)
+    rows = evaluate(args.predictions, plates, load(args.truth) if args.truth else None)
     show = lambda v: "-" if v is None else f"{v:.3f}" if isinstance(v, float) else str(v)
     for key in rows[0]:
         print(f"{key:20}" + "".join(f"{show(r[key]):>16}" for r in rows))
