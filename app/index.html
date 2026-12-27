@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiteSense</title>
+<meta name="description" content="Photograph an Indian meal and see its dishes, weights, calories and nutrients.">
+<meta name="theme-color" content="#dfe5e8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#scan">BiteSense</a>
+  <nav aria-label="Main">
+    <a href="#scan">Scan</a>
+    <a href="#log">Daily log</a>
+    <a href="#profile">Profile</a>
+  </nav>
+</header>
+
+<main>
+  <section id="scan" class="screen scan" aria-label="Scan a meal">
+    <div class="tray">
+      <div class="plate" id="plate">
+        <div class="well">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/*">
+            <strong>Put your meal on the plate</strong>
+            <span>Take a photo from above, with every bowl in view.</span>
+            <span class="button">Choose a photo</span>
+          </label>
+          <img id="photo" alt="Your meal" hidden>
+          <svg id="bowls" viewBox="0 0 400 400" role="img" aria-label="Calories by dish" hidden></svg>
+        </div>
+      </div>
+      <div class="under" id="under" hidden>
+        <div class="toggle" role="group" aria-label="What the plate shows">
+          <button type="button" id="show-photo" aria-pressed="true">Photo</button>
+          <button type="button" id="show-bowls" aria-pressed="false" disabled>Calories</button>
+        </div>
+        <button type="button" class="quiet" id="again">Scan another meal</button>
+      </div>
+      <p class="fine" id="privacy">Your photo goes to Google Gemini, which finds the dishes. Google may use it to improve its products. BiteSense deletes its copy after the scan.</p>
+    </div>
+    <div class="findings" id="findings" aria-live="polite"></div>
+  </section>
+
+  <section id="log" class="screen" aria-label="Daily log" hidden></section>
+
+  <section id="profile" class="screen narrow" aria-label="Profile" hidden>
+    <h1>Your profile</h1>
+    <p>BiteSense uses this to work out how much energy and protein you need in a day. It stays in this browser.</p>
+    <form id="profile-form">
+      <label>Age <span class="unit"><input name="age" type="number" min="18" max="100" required inputmode="numeric"> years</span></label>
+      <label>Weight <span class="unit"><input name="weight_kg" type="number" min="30" max="250" step="0.1" required inputmode="decimal"> kg</span></label>
+      <label>Height, if you know it <span class="unit"><input name="height_cm" type="number" min="120" max="230" step="0.1" inputmode="decimal"> cm</span></label>
+      <label>Sex <select name="sex" required><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option></select>
+        <small>The Indian energy equations exist only for these two.</small></label>
+      <label>Activity <select name="activity"><option value="sedentary">Mostly sitting</option><option value="moderate">On my feet or exercising daily</option><option value="heavy">Hard physical work</option></select></label>
+      <label>Goal <select name="goal"><option value="maintain">Keep my weight</option><option value="lose">Lose weight slowly</option><option value="gain">Gain weight slowly</option></select></label>
+      <label>Meals a day <select name="meals_per_day"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <button class="button">Save profile</button>
+      <p class="message" id="profile-message" role="status"></p>
+    </form>
+    <p class="fine">For healthy adults. Children, pregnant people and anyone with a medical condition need different targets, so ask a doctor or dietitian.</p>
+  </section>
+</main>
+<datalist id="dish-names"></datalist>
+<noscript>BiteSense needs JavaScript to read your photo.</noscript>
+</body>
+</html>

@@ -165,6 +165,9 @@ def rewrite(advice: Advice, vlm) -> str:
             raise ValueError(f"these numbers are not in the feedback: {sorted(extra)}")
         if word := MEDICAL.search(answer.text):
             raise ValueError(f"do not use the word {word.group()!r}")
+        # Seen in a real answer: "your day's share of about 553 kcal", which is one meal's share.
+        if "one meal's share" in rules and not re.search(r"(?:one|per|each|a|this|single) meal", answer.text, re.I):
+            raise ValueError("keep it clear that the targets are for one meal, not for the day")
 
     if not advice.flags:
         return advice.text

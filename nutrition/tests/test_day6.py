@@ -90,8 +90,12 @@ class RewriteTest(unittest.TestCase):
         self.advice = recommend(meal(("steamed_rice", 600), ("curd", 200)), ANU)
 
     def test_good_rewrite_is_used_with_the_footer(self):
-        text = rewrite(self.advice, FakeModel("A slightly smaller scoop of rice would balance this plate nicely."))
+        text = rewrite(self.advice, FakeModel("A slightly smaller scoop of rice would bring this closer to one meal's share."))
         self.assertTrue(text.startswith("A slightly smaller") and text.endswith(FOOTER))
+
+    def test_a_meal_target_may_not_turn_into_a_daily_one(self):
+        bad = FakeModel("This is more than your day's share, so take a smaller scoop of rice.")
+        self.assertEqual(rewrite(self.advice, bad), self.advice.text)
 
     def test_new_numbers_and_medical_claims_fall_back_to_the_rules(self):
         bad = FakeModel("Eat only 123 grams of rice from now on, please.", "This meal can cause diabetes over time.")
