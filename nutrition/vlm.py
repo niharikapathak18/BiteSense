@@ -128,16 +128,21 @@ class VLM:
         return text or "", round((time.perf_counter() - start) * 1000)
 
     def ask(self, prompt, image_jpeg, answer_type, check=lambda answer: None):
-        """Return (validated answer, latency in ms). Asks once more if the answer is unusable."""
-        key = hashlib.sha256(b"\0".join([self.base_url.encode(), self.model.encode(), prompt.encode(), image_jpeg]))
+        """Return (validated answer, latency in ms). Asks once more if the answer is unusable.
+
+        image_jpeg may be None for a question about text only.
+        """
+        key = hashlib.sha256(b"\0".join([self.base_url.encode(), self.model.encode(), prompt.encode(), image_jpeg or b""]))
         saved = self.cache / f"{key.hexdigest()}.json"
         if saved.exists():
             row = json.loads(saved.read_text(encoding="utf-8"))
             return answer_type.model_validate(row["answer"]), row["latency_ms"]
 
-        url = "data:image/jpeg;base64," + base64.b64encode(image_jpeg).decode()
-        messages = [{"role": "user", "content": [{"type": "text", "text": prompt},
-                                                 {"type": "image_url", "image_url": {"url": url}}]}]
+        content = [{"type": "text", "text": prompt}]
+        if image_jpeg:
+            url = "data:image/jpeg;base64," + base64.b64encode(image_jpeg).decode()
+            content.append({"type": "image_url", "image_url": {"url": url}})
+        messages = [{"role": "user", "content": content}]
         latency = 0
         for _ in range(2):
             text, ms = self._call(messages)

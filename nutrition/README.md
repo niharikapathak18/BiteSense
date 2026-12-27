@@ -15,6 +15,7 @@ Niharika's layer: turns "which dish, how many grams" into calories and macros wi
 | `indb_comparison.csv` | Our kcal next to the Indian Nutrient Databank's, for 43 dishes |
 | `vlm.py` | Direct VLM pipeline: photo in, dishes, grams and nutrients out |
 | `hybrid.py` | Hybrid pipeline: the VLM names dishes and grams, our table gives the nutrients |
+| `recommend.py` | Advice for one meal from a profile (age, sex, weight, goal), by fixed rules |
 | `dishes.py` | Loads the tables and turns any spelling ("Roti") into a dish_id ("chapati") |
 
 ```
@@ -51,6 +52,25 @@ python -m nutrition.table      # rebuild after editing a recipe
 question and reuses the saved answer, so both pipelines see the same dishes and grams. Their dish and
 mass scores will therefore be equal; only the nutrient columns can differ. A dish missing from our table
 gets the model's own estimate, and its `source` says so.
+
+## Recommendations
+
+```
+python -m nutrition.recommend hybrid.jsonl --age 20 --sex female --weight 55 --rewrite
+```
+
+For the app: `with_advice(result, Profile(age=20, sex="female", weight_kg=55))` returns the result with
+`recommendation` filled in. Pass a `VLM()` as the third argument to have it reworded.
+
+- Fixed rules check energy, protein, fat and sodium against one meal's share of the day (a third by
+  default). `--rewrite` lets the language model reword the text, at one extra request per meal. If it adds a
+  number or a medical word, the rule text is used instead.
+- Targets follow ICMR-NIN (2020). Our formula gives its published energy needs for 25-year-olds to within
+  1%. The activity factors 1.4, 1.8 and 2.3 were worked out from that table, not read from the report.
+- Our own choices, not from a guideline: the goal changes energy by -15% or +10%, a meal within 15% of its
+  share counts as on target, and all meals get an equal share.
+- Adults only, and not for pregnancy or illness. Sodium is the least certain value, because the salt in
+  each recipe is assumed. Say in the app that this is not medical advice.
 
 ## The datasets
 
