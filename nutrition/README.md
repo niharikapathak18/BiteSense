@@ -94,7 +94,7 @@ Things seen in the published gram file (`weight_estimation/all_food_data.json`),
 
 ## Status of the data
 
-- 72 dishes cover all 91 labels. Another 33 common dishes are not in either dataset, but have recipes too,
+- 72 dishes cover all 91 labels. Another 46 common dishes are not in either dataset, but have recipes too,
   for our own plates and the app.
 - Rows with `CHECK` in the notes need a look at the photos. Three of them (`needs_label_check`)
   have no nutrition match, because the label does not say what the food is.
