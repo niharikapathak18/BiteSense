@@ -7,6 +7,7 @@
 | Dish micro-F1 | 0.63 | 0.63 | - |
 | Dish macro-F1 | 0.44 | 0.44 | - |
 | Weight error per dish found (g) | 31 | 31 | 26 |
+| Dishes that error covers | 41 | 41 | - |
 | Calorie error, our table (kcal) | 249 | 268 | 143 |
 | Calorie error, our table (%) | 26 | 27 | 15 |
 | Calorie error, authors' values (kcal) | 315 | 367 | 148 |
@@ -16,7 +17,7 @@
 | Fat error (g) | 10.6 | 7.7 | - |
 | Median time per photo (s) | 3.6 | 2.0 | - |
 
-Weights: 41 dishes. Calories, our table: 4 photos. Calories, authors' values: 6 photos.
+Calories, our table: 4 photos. Calories, authors' values: 6 photos.
 
 ## Which dishes `vlm` names correctly
 

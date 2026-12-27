@@ -2,8 +2,8 @@
 
     python -m eval.compare eval/results/vlm.jsonl eval/results/hybrid.jsonl --truth eval/results/truth.csv
 
-Add conventional.jsonl when the vision pipeline is ready; it must cover the same photos.
-Writes comparison.md next to the first predictions file.
+Every file must cover the same photos. Writes comparison.md next to the first predictions file, or to --out.
+A weight error covers only the dishes that pipeline found, so compare weights on the shared dishes instead.
 
 The guesses use no photo at all. A pipeline that does not beat them is not yet useful for that number:
   calories  the median total of all weighed plates that are not in the test
@@ -21,6 +21,7 @@ from nutrition.dishes import load_dishes
 ROWS = (("Photos", "photos", "{:.0f}"), ("Dish precision", "dish_precision", "{:.2f}"),
         ("Dish recall", "dish_recall", "{:.2f}"), ("Dish micro-F1", "dish_micro_f1", "{:.2f}"),
         ("Dish macro-F1", "dish_macro_f1", "{:.2f}"), ("Weight error per dish found (g)", "mass_mae_g", "{:.0f}"),
+        ("Dishes that error covers", "mass_pairs", "{:.0f}"),
         ("Calorie error, our table (kcal)", "kcal_mae", "{:.0f}"), ("Calorie error, our table (%)", "kcal_mape_pct", "{:.0f}"),
         ("Calorie error, authors' values (kcal)", "published_kcal_mae", "{:.0f}"),
         ("Calorie error, authors' values (%)", "published_kcal_mape_pct", "{:.0f}"),
@@ -70,6 +71,19 @@ def dish_errors(run, truth):
     return [(c, named[c], n) for c, n in seen.most_common()], mixed, missed
 
 
+def shared_weights(paths, truth):
+    """Mean weight error of every pipeline on the weighed dishes all of them found."""
+    errors = []
+    for path in paths:
+        grams = defaultdict(float)
+        for plate_id, result in read_predictions(path).values():
+            for item in result.items:
+                grams[plate_id, item.dish] += item.grams
+        errors.append({(p, d): abs(g - truth[p]["grams"][d]) for (p, d), g in grams.items() if truth[p]["grams"].get(d)})
+    shared = set.intersection(*map(set, errors))
+    return shared, [mean(e[k] for k in shared) if shared else None for e in errors]
+
+
 def report(paths, truth) -> str:
     rows, run = evaluate(paths, truth=truth), read_predictions(paths[0])
     plates = {p: truth[p] for p, _ in run.values()}
@@ -80,12 +94,23 @@ def report(paths, truth) -> str:
              "| --- |" + " ---: |" * (len(rows) + 1)]
     lines += [f"| {name} | " + " | ".join(cell(r, key, form) for r in [*rows, guess]) + " |" for name, key, form in ROWS]
     r = rows[0]
-    lines += ["", f"Weights: {r['mass_pairs']} dishes. Calories, our table: {r['nutrient_photos']} photos. "
+    lines += ["", f"Calories, our table: {r['nutrient_photos']} photos. "
               f"Calories, authors' values: {r['published_photos']} photos."]
-    table, mixed, missed = dish_errors(run, truth)
-    lines += ["", f"## Which dishes `{r['pipeline']}` names correctly", "", "| Kind of dish | Named | On the plates |",
-              "| --- | ---: | ---: |"] + [f"| {c} | {k} | {n} |" for c, k, n in table]
-    lines += ["", f"{mixed} of the {missed} missed dishes were given the name of another dish of the same kind."]
+    shared, errors = shared_weights(paths, truth)
+    if shared and len({row["mass_pairs"] for row in rows}) > 1:
+        same = guesses(plates, {p: v for p, v in load().items() if p not in plates}, shared).get("mass_mae_g")
+        lines += ["", f"Weight error on the {len(shared)} dishes every pipeline found: "
+                  + ", ".join(f"{row['pipeline']} {e:.0f} g" for row, e in zip(rows, errors))
+                  + (f", guess {same:.0f} g." if same is not None else ".")]
+    done = set()
+    for path, row in zip(paths, rows):
+        table, mixed, missed = dish_errors(read_predictions(path), truth)
+        if str(table) in done:  # hybrid names the same dishes as vlm
+            continue
+        done.add(str(table))
+        lines += ["", f"## Which dishes `{row['pipeline']}` names correctly", "", "| Kind of dish | Named | On the plates |",
+                  "| --- | ---: | ---: |"] + [f"| {c} | {k} | {n} |" for c, k, n in table]
+        lines += ["", f"{mixed} of the {missed} missed dishes were given the name of another dish of the same kind."]
     return "\n".join(lines) + "\n"
 
 
@@ -93,9 +118,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("predictions", nargs="+")
     ap.add_argument("--truth", help="ground truth CSV; default is the published plates")
+    ap.add_argument("--out", type=Path, help="where to write the table")
     args = ap.parse_args()
     text = report(args.predictions, load(args.truth) if args.truth else load())
-    out = Path(args.predictions[0]).with_name("comparison.md")
+    out = args.out or Path(args.predictions[0]).with_name("comparison.md")
     out.write_text("<!-- Written by eval/compare.py. Do not edit. -->\n" + text, encoding="utf-8")
     print(text)
 

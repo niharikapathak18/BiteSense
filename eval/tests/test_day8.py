@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from eval.compare import guesses, report
+from eval.compare import guesses, report, shared_weights
 from eval.ground_truth import load
 from eval.video_plates import truth_rows
 
@@ -24,6 +24,12 @@ class CompareTest(unittest.TestCase):
         for folder in RESULTS.glob("gemini-*"):
             text = report([folder / "vlm.jsonl", folder / "hybrid.jsonl"], load(RESULTS / "truth.csv"))
             self.assertTrue((folder / "comparison.md").read_text(encoding="utf-8").endswith(text), folder.name)
+
+    def test_weights_are_compared_on_shared_dishes(self):
+        folder = RESULTS / "gemini-3.5-flash-lite"
+        shared, errors = shared_weights([folder / "vlm.jsonl", folder / "hybrid.jsonl"], load(RESULTS / "truth.csv"))
+        self.assertEqual(len(shared), 42)
+        self.assertEqual(errors[0], errors[1])
 
 
 if __name__ == "__main__":
