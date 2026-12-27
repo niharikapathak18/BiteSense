@@ -1,0 +1,85 @@
+label,dish_id
+aloo beans,mixed_veg_curry
+aloo gobhi,aloo_gobi
+aloo matar,mixed_veg_curry
+aloo palak,mixed_veg_curry
+aloo sabji,aloo_curry
+aloo shimlamirch,aloo_capsicum
+dum aloo,aloo_curry
+achar,mango_pickle
+apple,apple
+baigan sabji,mixed_veg_curry
+banana,banana
+besan chilla,besan_chilla
+bhaji,mixed_veg_curry
+bhatura,bhatura
+bhindi masala,bhindi_masala
+biryani,chicken_biryani
+boiled egg,boiled_egg
+bread,bread_slice
+cabbage matar,cabbage_fry
+cake,sweet_unspecified
+chaat,chaat
+chapati,chapati
+chicken curry,chicken_curry
+chilli potato,mixed_veg_curry
+chutney,chutney
+curd,curd
+dahi bhalle,dahi_bhalla
+dal,dal_tadka
+dalia,porridge
+double ka meetha,sweet_unspecified
+egg bhurji,egg_bhurji
+fried rice,veg_pulao
+gajar ka halwa,sweet_unspecified
+gobhi sabji,gobi_masala
+gulab jamun,gulab_jamun
+halwa,sweet_unspecified
+hari bhaji,mixed_veg_curry
+hash brown,cabbage_pakodi
+idli,idli
+imarti,sweet_unspecified
+kadhai chaap,mixed_veg_curry
+kadhi,kadhi
+karela sabji,bitter_gourd_fry
+kheer,rice_kheer
+khichdi,khichdi
+kofta,kofta_curry
+laddu,sweet_unspecified
+malpua,sweet_unspecified
+matar mushroom,mixed_veg_curry
+mix fruit,mixed_fruit
+mix veg,mixed_veg_curry
+muskmelon,muskmelon
+mysore bonda,medu_vada
+mysore pak,sweet_unspecified
+noodles,noodles
+omelette,omelette
+orange,orange
+palak corn,mixed_veg_curry
+palak paneer,palak_paneer
+paneer curry,paneer_curry
+papad,papad
+papaya,papaya
+pasta,pasta
+phirni,rice_kheer
+poha,poha
+poori,puri
+porridge,porridge
+pulao,veg_pulao
+pumpkin sabji,mixed_veg_curry
+raita,raita
+rasam,rasam
+salad,salad
+sambhar,sambar
+soft roll,bread_slice
+soya matar,mixed_veg_curry
+sprouts chaat,chaat
+upma,upma
+uttapam,uttapam
+vada,medu_vada
+veg jhalfrezi,mixed_veg_curry
+veg manchurian,mixed_veg_curry
+veg miloni,mixed_veg_curry
+watermelon,watermelon
+white rice,steamed_rice

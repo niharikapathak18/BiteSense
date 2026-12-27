@@ -1,6 +1,5 @@
 {
  "all": 109.0,
- "area_power": 0.0,
  "category": {
   "bread": 48.0,
   "dal": 126.5,
@@ -54,7 +53,6 @@
   "veg_pulao": 111.0,
   "watermelon": 108.0
  },
- "dish_area": {},
  "spread": {
   "bread": 0.6272,
   "dal": 0.6286,
