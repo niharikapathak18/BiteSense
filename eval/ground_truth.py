@@ -53,10 +53,12 @@ def published_kcal_per_g() -> dict[str, float]:
 
 
 def make_row(plate_id, dish_id, grams, table) -> dict:
-    """One dish on one plate. flag is "bad_weight", "no_nutrition" or ""."""
+    """One dish on one plate. flag is "no_weight", "bad_weight", "no_nutrition" or ""."""
     row = {"plate_id": plate_id, "dish_id": dish_id, "grams": grams, **dict.fromkeys(NUTRIENTS, ""),
            "published_kcal": "", "flag": ""}
-    if grams <= 0:
+    if grams is None:  # we know the dish was there, but nobody weighed it
+        row |= {"grams": "", "flag": "no_weight"}
+    elif grams <= 0:
         row["flag"] = "bad_weight"
     elif dish_id not in table:
         row["flag"] = "no_nutrition"
@@ -97,7 +99,7 @@ def load(path=OUT) -> dict[str, dict]:
     """plate_id -> {"grams": {dish: g}, "nutrients": {...} or None, "published_kcal": total or None}.
 
     A total is None when any dish on the plate has no value, because it would be too low.
-    A dish with a bad weight stays in "grams" as None: it was on the plate, its mass is unknown.
+    A dish with a bad or missing weight stays in "grams" as None: it was on the plate, its mass is unknown.
     """
     plates = {}
     with open(path, newline="", encoding="utf-8") as f:
@@ -106,7 +108,7 @@ def load(path=OUT) -> dict[str, dict]:
                                                        "published_kcal": 0.0})
             if row["dish_id"] in plate["grams"]:
                 raise ValueError(f"{row['dish_id']} is listed twice on {row['plate_id']}")
-            plate["grams"][row["dish_id"]] = None if row["flag"] == "bad_weight" else float(row["grams"])
+            plate["grams"][row["dish_id"]] = None if row["flag"] in ("bad_weight", "no_weight") else float(row["grams"])
             if not row.get("published_kcal"):
                 plate["published_kcal"] = None
             elif plate["published_kcal"] is not None:
