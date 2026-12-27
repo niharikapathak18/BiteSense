@@ -35,17 +35,20 @@ python -m eval.evaluate vlm.jsonl hybrid.jsonl --truth own/ground_truth.csv
 ## The 12-plate test (27 Dec)
 
 The dataset download has been offline since at least 22 Dec, so the 70/15/15 split could not be used. The test is
-the 12 plates in the authors' video: 6 with measured grams, and 6 with dish names only. To add the
-conventional pipeline, run it on the same photos and pass its file as well:
+the 12 plates in the authors' video: 6 with measured grams, and 6 with dish names only.
+`results/comparison.md` has all three pipelines. To make it again:
 
 ```
 python -m eval.video_plates WED_Annotated_Examples.mp4 .cache/video_plates
 python -m eval.compare eval/results/gemini-3.5-flash-lite/vlm.jsonl \
-    eval/results/gemini-3.5-flash-lite/hybrid.jsonl conventional.jsonl --truth eval/results/truth.csv
+    eval/results/gemini-3.5-flash-lite/hybrid.jsonl vision/results/conventional.jsonl \
+    --truth eval/results/truth.csv --out eval/results/comparison.md
 ```
 
-- **Neither pipeline beats a guess on calories yet.** The median total of the other plates is closer than
-  either pipeline. These plates all come from one canteen, which makes guessing easy; it would work less
+- **The conventional pipeline came last.** It learned dish names from photos of steel trays, and these are round
+  plates with bowls. It names a quarter of the dishes and so misses much of the food.
+- **No pipeline beats a guess on calories yet.** The median total of the other plates is closer than
+  any pipeline. These plates all come from one canteen, which makes guessing easy; it would work less
   well on meals from elsewhere.
 - With 4 to 6 plates per calorie figure, the gap between direct and hybrid is too small to call.
 
