@@ -5,3 +5,6 @@
 .cache/
 __pycache__/
 .venv/
+
+# trained vision weights: learned from photos we may not redistribute
+vision/weights/

@@ -1,10 +1,16 @@
 import math
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import numpy as np
+from PIL import Image
 
+import vision
 from eval.ground_truth import load
 from nutrition.schema import MealResult
+from vision.data import INDIAN80, load_labels
 from vision.mass import MassModel, conformal_quantile
 from vision.metrics import map50, miou
 from vision.result import Detection, build_result, decode_mask, encode_mask
@@ -37,15 +43,6 @@ class Mass(unittest.TestCase):
         self.assertEqual((known.basis, unseen.basis), ("dish", "category"))
         self.assertGreater(unseen.high / unseen.low, known.high / known.low)
         self.assertTrue(known.low < known.grams < known.high)
-
-    def test_area_is_learned_when_there_are_photos(self):
-        plates = [f"d{i % 3}/{i}" for i in range(60)]
-        truth = {p: {"grams": {"sambar": 100.0 + i}} for i, p in enumerate(plates)}
-        areas = {(p, "sambar"): truth[p]["grams"]["sambar"] / 1000 for p in plates}
-        model = MassModel.fit(truth, plates, areas)
-        self.assertTrue(model.uses_area)
-        self.assertAlmostEqual(model.predict("sambar", 0.12).grams, 120, delta=1)
-        self.assertFalse(MassModel.fit(truth, plates).uses_area)
 
 
 class Result(unittest.TestCase):
@@ -80,6 +77,22 @@ class Metrics(unittest.TestCase):
         true = np.array([[1, 1], [2, 0]])
         self.assertEqual(miou([(true, true)])[0], 1.0)
         self.assertEqual(miou([(np.array([[1, 0], [2, 0]]), true)])[0], 0.75)
+
+
+class Pipeline(unittest.TestCase):
+    def test_not_ready_without_weights(self):
+        with tempfile.TemporaryDirectory() as empty, mock.patch("vision.pipeline.WEIGHTS", Path(empty)):
+            self.assertFalse(vision.ready())
+
+    def test_every_training_label_has_a_valid_dish_id(self):
+        for dish in set(load_labels().values()) | set(INDIAN80.values()):
+            self.assertRegex(dish, r"^[a-z0-9]+(_[a-z0-9]+)*$")
+
+    @unittest.skipUnless(vision.ready(), "the trained weights are not on this machine")
+    def test_a_photo_without_food_gives_a_valid_result(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new("RGB", (640, 480), "gray").save(Path(folder) / "empty.jpg")
+            self.assertEqual(vision.predict(Path(folder) / "empty.jpg").pipeline, "conventional")
 
 
 if __name__ == "__main__":

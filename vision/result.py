@@ -52,12 +52,8 @@ def nutrients_of(dish: str, grams: float, table, categories) -> tuple[Nutrients,
     return Nutrients(**values), f"estimate: middle value of our {category or 'known'} dishes, no recipe for this one"
 
 
-def build_result(detections: list[Detection], latency_ms: float, plate_area: float | None = None,
-                 mass: MassModel | None = None) -> MealResult:
-    """plate_area: pixels of the plate, or of the photo if unknown. Only used once the mass model uses area.
-
-    The mass model weighs a dish as a whole, so two rotis share the weight of "roti on this plate" by area.
-    """
+def build_result(detections: list[Detection], latency_ms: float, mass: MassModel | None = None) -> MealResult:
+    """The mass model weighs a dish as a whole, so two rotis share the weight of "roti on this plate" by area."""
     mass, table = mass or MassModel.load(), load_table()
     categories = {d: row["category"] for d, row in load_dishes().items()}
     pieces = defaultdict(list)
@@ -66,7 +62,7 @@ def build_result(detections: list[Detection], latency_ms: float, plate_area: flo
     items = []
     for dish, group in pieces.items():
         total = sum(d.area for d in group)
-        portion = mass.predict(dish, total / plate_area if plate_area else None)
+        portion = mass.predict(dish)
         for d in group:
             share = d.area / total if total else 1 / len(group)
             grams = round(portion.grams * share, 1)
