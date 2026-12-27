@@ -104,3 +104,16 @@ coconut_chutney,Coconut chutney,,side,ifct_recipe,,H007;B001;G008;G010;H013;T012
 samosa,Samosa,,snack,ifct_recipe,,A018;F006;D061;G025;T012,173468,Deep fried; oil uptake must be assumed
 gulab_jamun,Gulab jamun,,sweet,ifct_recipe,,L004;A018;T013,169655,Sugar syrup uptake must be assumed
 rice_kheer,Rice kheer,kheer,sweet,ifct_recipe,,L002;A015;H005;E058,169655,
+porridge,Porridge,oats porridge;oatmeal;milk oats;dalia,snack,ifct_recipe,,L002,173904;169655,Assumes oats cooked in milk with sugar; dalia is close but not the same
+egg_bhurji,Egg bhurji,anda bhurji;masala scrambled egg;scrambled egg,non_veg,ifct_recipe,,M001;G017;D075;G008;G009;T012;G033,173468,
+boiled_egg,Boiled egg,hard boiled egg;egg,non_veg,ifct_single,,M004,,Without shell; no added salt
+omelette,Omelette,omelet;masala omelette;egg omelette,non_veg,ifct_recipe,,M001;G017;G008;T012,173468,USDA cooked entry 172185 for cross-check: 154 kcal
+bread_slice,Bread slice,bread;white bread;sliced bread;toast,bread,usda_only,,,174924,"White bread, no butter"
+pasta,Pasta,red sauce pasta;macaroni,snack,ifct_recipe,,A022;D075;G017;D033;G011;T012,173468,"Assumes tomato sauce, no cheese; a white sauce is much richer"
+noodles,Noodles,hakka noodles;veg noodles;chowmein;chow mein,snack,ifct_recipe,,A018;C015;F002;D033;G017;G011;T012,173468,Assumes stir-fried noodles with vegetables; salt includes sauces
+chaat,Chaat,aloo chaat;papdi chaat;chana chaat,snack,ifct_recipe,,F006;B002;A018;G017;D075;G009;E064;I001;G025;T012,171284;173468,"Broad label: assumes potato, chickpea, papdi and curd"
+dahi_bhalla,Dahi bhalla,dahi vada;dahi bhalle;curd vada,snack,ifct_recipe,,B003;E064;G025;T012,171284;169655;173468,Deep fried; oil uptake must be assumed
+kadhi,Kadhi,kadhi pakora;punjabi kadhi,dal,ifct_recipe,,B001;G014;G010;G025;H013;G022;G033;T012,171284;173468,Gravy only: pakoras would add oil and energy
+besan_chilla,Besan chilla,besan cheela;chilla;cheela,snack,ifct_recipe,,B001;G017;D075;G008;G009;T012;G033,173468,
+apple,Apple,,fruit,ifct_single,,E001,,
+orange,Orange,,fruit,ifct_single,,E047,,Peeled
