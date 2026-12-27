@@ -31,7 +31,7 @@ learns from the area of each dish once such photos exist.
 - **Quote the second row for a new kitchen.** The first is lower because the same canteen serves the same
   portions on the same day.
 - These scores use the true dish names. In the full pipeline a wrong name also gives a wrong weight.
-- 14% of the portions in the second row are dishes that day alone served, so they got their category's weight.
+- 13% of the portions in the second row are dishes that day alone served, so they got their category's weight.
 - The test split has not been scored.
 - Some published weights look copied, not weighed one by one (`standard_portion` in `eval/README.md`).
   They make the first row look better than it is.
